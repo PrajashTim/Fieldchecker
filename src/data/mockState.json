@@ -1,20 +1,21 @@
 {
-  "lastUpdated": "2026-11-29T02:59:14.023Z",
+  "lastUpdated": "2026-11-29T20:10:11.181Z",
   "coverageStart": "2026-11-29",
   "coverageEnd": "2026-12-29",
   "sourceHealth": {
     "fxa": {
       "ok": true,
       "provider": "fxa",
-      "message": "10/10 LeagueLab field-sport schedules checked; 21 mapped games; 5 unmapped venues",
+      "message": "11/11 LeagueLab field-sport schedules checked; 21 mapped games; 6 unmapped venues",
       "eventCount": 21,
-      "leagueCount": 10,
+      "leagueCount": 11,
       "unmappedLocations": [
         "Hutchison Park Field 4",
         "Hutchison Park Field 4A",
         "Hutchison Park Field 4B",
         "Jackson Middle School Field 1A",
-        "Jackson Middle School Field 1B"
+        "Jackson Middle School Field 1B",
+        "Patriot Park Field 1A"
       ],
       "sourceUrl": "https://fxasports.leaguelab.com/schedule-finder"
     },
@@ -94,9 +95,11 @@
     "sya": {
       "provider": "sya",
       "sourceUrl": "https://syasports.org/sports/soccer/recreational-soccer/",
-      "ok": false,
-      "message": "timeout fetching https://app.ottosport.ai/_widgets/v1/6af1f9365fdeeab73b8745b8/surfaces/5d013bc202d066d69a617058/schedules?page=",
-      "eventCount": 0
+      "ok": true,
+      "message": "Public Otto Sport rec widget checked (5 surfaces); 0 games mapped to catalog fields",
+      "eventCount": 0,
+      "unmappedLocations": [],
+      "seasonId": "6af1f9365fdeeab73b8745b8"
     },
     "fsl": {
       "provider": "fsl",
@@ -123,7 +126,7 @@
     "fcpsCommunityUse": {
       "ok": true,
       "provider": "fcps-community-use",
-      "message": "Guest calendar checked for Chantilly, Centreville, Oakton, and Westfield (5528 upcoming rows, 462 mapped turf sessions 2026-11-29 to 2026-12-29). Park fields are not on this calendar.",
+      "message": "Guest calendar checked for Chantilly, Centreville, Oakton, and Westfield (5502 upcoming rows, 462 mapped turf sessions 2026-11-29 to 2026-12-29). Park fields are not on this calendar.",
       "eventCount": 462,
       "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
       "unmappedRooms": []
@@ -729,7 +732,7 @@
             "title": "Soccer — Elite Kickers Soccer Club - N1 EKS 2011B (Elite) vs LMVS LMVSC N1 B2010/11",
             "location": "Oakmont Center (previously Oak Marr) Field #2",
             "source": "NCSL",
-            "sourceUrl": "https://elements.demosphere.com/scripts/runisa.dll?M2:gp:228726.4411:80738+Elements/Display+E+46241+++++116702823+15615362",
+            "sourceUrl": "https://elements.demosphere.com/scripts/runisa.dll?M2:gp:893670.2681:80738+Elements/Display+E+46241+++++116702823+15615362",
             "precision": "exact_subfield",
             "confidence": "verified_live",
             "status": "rescheduled",
