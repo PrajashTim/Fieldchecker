@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T18:38:24.344Z",
+  "lastUpdated": "2026-12-03T21:28:53.250Z",
   "coverageStart": "2026-12-03",
   "coverageEnd": "2027-01-02",
   "sourceHealth": {
@@ -77,9 +77,11 @@
     "sya": {
       "provider": "sya",
       "sourceUrl": "https://syasports.org/sports/soccer/recreational-soccer/",
-      "ok": false,
-      "message": "timeout fetching https://app.ottosport.ai/_widgets/v1/seasonal_schedule/6af1f9365fdeeab73b8745b8/locations",
-      "eventCount": 0
+      "ok": true,
+      "message": "Public Otto Sport rec widget checked (5 surfaces); 0 games mapped to catalog fields",
+      "eventCount": 0,
+      "unmappedLocations": [],
+      "seasonId": "6af1f9365fdeeab73b8745b8"
     },
     "fsl": {
       "provider": "fsl",
@@ -106,7 +108,7 @@
     "fcpsCommunityUse": {
       "ok": true,
       "provider": "fcps-community-use",
-      "message": "Guest calendar checked for Chantilly, Centreville, Oakton, and Westfield (5454 upcoming rows, 450 mapped turf sessions 2026-12-03 to 2027-01-02). Park fields are not on this calendar.",
+      "message": "Guest calendar checked for Chantilly, Centreville, Oakton, and Westfield (5448 upcoming rows, 450 mapped turf sessions 2026-12-03 to 2027-01-02). Park fields are not on this calendar.",
       "eventCount": 450,
       "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
       "unmappedRooms": []
