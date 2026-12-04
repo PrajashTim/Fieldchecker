@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04T11:02:38.473Z",
+  "lastUpdated": "2026-12-04T20:33:22.036Z",
   "coverageStart": "2026-12-04",
   "coverageEnd": "2027-01-03",
   "sourceHealth": {
@@ -43,9 +43,9 @@
       "eventCount": 0
     },
     "fcDulles": {
-      "ok": true,
+      "ok": false,
       "provider": "fc-dulles",
-      "message": "Published Fall program checked; 0 Poplar Tree #2 sessions in range",
+      "message": "fetch failed",
       "eventCount": 0,
       "sourceUrl": "https://www.fcdulles.org/grassroots-rec-u5-u10/"
     },
@@ -106,8 +106,8 @@
     "fcpsCommunityUse": {
       "ok": true,
       "provider": "fcps-community-use",
-      "message": "Guest calendar checked for Chantilly, Centreville, Oakton, and Westfield (5397 upcoming rows, 445 mapped turf sessions 2026-12-04 to 2027-01-03). Park fields are not on this calendar.",
-      "eventCount": 445,
+      "message": "Guest calendar checked for Chantilly, Centreville, Oakton, and Westfield (5434 upcoming rows, 453 mapped turf sessions 2026-12-04 to 2027-01-03). Park fields are not on this calendar.",
+      "eventCount": 453,
       "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
       "unmappedRooms": []
     },
@@ -184,10 +184,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -972,10 +973,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -1700,10 +1702,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -1717,13 +1720,13 @@
         "statusReason": "Known conflict from a connected public schedule",
         "events": [
           {
-            "time": "8:00 AM – 11:00 AM",
+            "time": "8:00 AM – 12:00 PM",
             "title": "NCS - Field: Nguyen, Thien (Soccer) — Fairfax County - Neighborhood and Community Services",
             "source": "FCPS Community Use",
             "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
             "precision": "permit",
             "status": "scheduled",
-            "eventId": "4834349"
+            "eventId": "4857221"
           },
           {
             "time": "12:00 PM – 6:00 PM",
@@ -2501,10 +2504,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -2525,6 +2529,15 @@
             "precision": "permit",
             "status": "scheduled",
             "eventId": "4836052"
+          },
+          {
+            "time": "9:00 PM – 11:00 PM",
+            "title": "NCS - Field: Sheta, Mo (Soccer) — Fairfax County - Neighborhood and Community Services",
+            "source": "FCPS Community Use",
+            "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
+            "precision": "permit",
+            "status": "scheduled",
+            "eventId": "4857235"
           }
         ],
         "unavailableSources": []
@@ -3274,10 +3287,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -4065,10 +4079,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -4878,10 +4893,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -4902,6 +4918,15 @@
             "precision": "permit",
             "status": "scheduled",
             "eventId": "4836055"
+          },
+          {
+            "time": "9:00 PM – 11:00 PM",
+            "title": "NCS - Field: Sheta, Mo (Soccer) — Fairfax County - Neighborhood and Community Services",
+            "source": "FCPS Community Use",
+            "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
+            "precision": "permit",
+            "status": "scheduled",
+            "eventId": "4857236"
           }
         ],
         "unavailableSources": []
@@ -5642,10 +5667,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -6388,10 +6414,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -7107,10 +7134,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -7124,13 +7152,13 @@
         "statusReason": "Known conflict from a connected public schedule",
         "events": [
           {
-            "time": "8:00 AM – 11:00 AM",
+            "time": "8:00 AM – 12:00 PM",
             "title": "NCS - Field: Nguyen, Thien (Soccer) — Fairfax County - Neighborhood and Community Services",
             "source": "FCPS Community Use",
             "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
             "precision": "permit",
             "status": "scheduled",
-            "eventId": "4834350"
+            "eventId": "4857222"
           },
           {
             "time": "12:00 PM – 6:00 PM",
@@ -7846,10 +7874,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -7870,6 +7899,15 @@
             "precision": "permit",
             "status": "scheduled",
             "eventId": "4836057"
+          },
+          {
+            "time": "9:00 PM – 11:00 PM",
+            "title": "NCS - Field: Sheta, Mo (Soccer) — Fairfax County - Neighborhood and Community Services",
+            "source": "FCPS Community Use",
+            "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
+            "precision": "permit",
+            "status": "scheduled",
+            "eventId": "4857237"
           }
         ],
         "unavailableSources": []
@@ -8609,10 +8647,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -9400,10 +9439,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -10200,10 +10240,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -10224,6 +10265,15 @@
             "precision": "permit",
             "status": "scheduled",
             "eventId": "4836060"
+          },
+          {
+            "time": "9:00 PM – 11:00 PM",
+            "title": "NCS - Field: Sheta, Mo (Soccer) — Fairfax County - Neighborhood and Community Services",
+            "source": "FCPS Community Use",
+            "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
+            "precision": "permit",
+            "status": "scheduled",
+            "eventId": "4857238"
           }
         ],
         "unavailableSources": []
@@ -10964,10 +11014,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -11700,10 +11751,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -12437,10 +12489,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -12454,13 +12507,13 @@
         "statusReason": "Known conflict from a connected public schedule",
         "events": [
           {
-            "time": "8:00 AM – 11:00 AM",
+            "time": "8:00 AM – 12:00 PM",
             "title": "NCS - Field: Nguyen, Thien (Soccer) — Fairfax County - Neighborhood and Community Services",
             "source": "FCPS Community Use",
             "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
             "precision": "permit",
             "status": "scheduled",
-            "eventId": "4834351"
+            "eventId": "4857223"
           },
           {
             "time": "12:00 PM – 6:00 PM",
@@ -13174,10 +13227,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -13198,6 +13252,15 @@
             "precision": "permit",
             "status": "scheduled",
             "eventId": "4836062"
+          },
+          {
+            "time": "9:00 PM – 11:00 PM",
+            "title": "NCS - Field: Sheta, Mo (Soccer) — Fairfax County - Neighborhood and Community Services",
+            "source": "FCPS Community Use",
+            "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
+            "precision": "permit",
+            "status": "scheduled",
+            "eventId": "4857239"
           }
         ],
         "unavailableSources": []
@@ -13937,10 +14000,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -14737,10 +14801,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -15537,10 +15602,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -15561,6 +15627,15 @@
             "precision": "permit",
             "status": "scheduled",
             "eventId": "4836065"
+          },
+          {
+            "time": "9:00 PM – 11:00 PM",
+            "title": "NCS - Field: Sheta, Mo (Soccer) — Fairfax County - Neighborhood and Community Services",
+            "source": "FCPS Community Use",
+            "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
+            "precision": "permit",
+            "status": "scheduled",
+            "eventId": "4857240"
           }
         ],
         "unavailableSources": []
@@ -16301,10 +16376,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -17037,10 +17113,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -17774,10 +17851,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -17791,13 +17869,13 @@
         "statusReason": "Known conflict from a connected public schedule",
         "events": [
           {
-            "time": "8:00 AM – 11:00 AM",
+            "time": "8:00 AM – 12:00 PM",
             "title": "NCS - Field: Nguyen, Thien (Soccer) — Fairfax County - Neighborhood and Community Services",
             "source": "FCPS Community Use",
             "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
             "precision": "permit",
             "status": "scheduled",
-            "eventId": "4834352"
+            "eventId": "4857224"
           },
           {
             "time": "12:00 PM – 6:00 PM",
@@ -18511,10 +18589,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -18535,6 +18614,15 @@
             "precision": "permit",
             "status": "scheduled",
             "eventId": "4836067"
+          },
+          {
+            "time": "9:00 PM – 11:00 PM",
+            "title": "NCS - Field: Sheta, Mo (Soccer) — Fairfax County - Neighborhood and Community Services",
+            "source": "FCPS Community Use",
+            "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
+            "precision": "permit",
+            "status": "scheduled",
+            "eventId": "4857241"
           }
         ],
         "unavailableSources": []
@@ -19274,10 +19362,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -20065,10 +20154,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -20865,10 +20955,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -20889,6 +20980,15 @@
             "precision": "permit",
             "status": "scheduled",
             "eventId": "4836070"
+          },
+          {
+            "time": "9:00 PM – 11:00 PM",
+            "title": "NCS - Field: Sheta, Mo (Soccer) — Fairfax County - Neighborhood and Community Services",
+            "source": "FCPS Community Use",
+            "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
+            "precision": "permit",
+            "status": "scheduled",
+            "eventId": "4857242"
           }
         ],
         "unavailableSources": []
@@ -21629,10 +21729,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
@@ -22365,10 +22466,11 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
+          "fc-dulles",
           "ncsl"
         ]
       },
