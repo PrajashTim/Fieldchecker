@@ -1,13 +1,13 @@
 {
-  "lastUpdated": "2026-12-06T20:05:30.350Z",
+  "lastUpdated": "2026-12-06T23:05:00.946Z",
   "coverageStart": "2026-12-06",
   "coverageEnd": "2027-01-05",
   "sourceHealth": {
     "fxa": {
       "ok": true,
       "provider": "fxa",
-      "message": "7/7 LeagueLab field-sport schedules checked; 12 mapped games; 3 unmapped venues",
-      "eventCount": 12,
+      "message": "7/7 LeagueLab field-sport schedules checked; 15 mapped games; 3 unmapped venues",
+      "eventCount": 15,
       "leagueCount": 7,
       "unmappedLocations": [
         "Hutchison Park Field 4",
@@ -5848,6 +5848,16 @@
         "statusReason": "Known conflict from a connected public schedule",
         "events": [
           {
+            "time": "10:00 AM",
+            "title": "Soccer — Bazooka FC vs OVO FC",
+            "location": "Sully Highlands Park Field 1",
+            "source": "FXA Sports",
+            "sourceUrl": "https://fxasports.leaguelab.com/league/105793/schedule",
+            "precision": "exact_subfield",
+            "confidence": "verified_live",
+            "status": "scheduled"
+          },
+          {
             "time": "11:30 AM",
             "title": "Soccer — 1 Star Weak Foot vs Atletico United",
             "location": "Sully Highlands Park Field 1",
@@ -5868,9 +5878,30 @@
         "subfield": "Turf Field 2",
         "type": "Turf",
         "location": "Herndon, VA",
-        "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits unavailable. A missing event is not evidence the field is free.",
-        "events": [],
+        "status": "occupied",
+        "statusReason": "Known conflict from a connected public schedule",
+        "events": [
+          {
+            "time": "10:00 AM",
+            "title": "Soccer — R2S FC vs FC Fairfax",
+            "location": "Sully Highlands Park Field 2",
+            "source": "FXA Sports",
+            "sourceUrl": "https://fxasports.leaguelab.com/league/105793/schedule",
+            "precision": "exact_subfield",
+            "confidence": "verified_live",
+            "status": "scheduled"
+          },
+          {
+            "time": "11:30 AM",
+            "title": "Soccer — Del Fuego vs Spartans FC",
+            "location": "Sully Highlands Park Field 2",
+            "source": "FXA Sports",
+            "sourceUrl": "https://fxasports.leaguelab.com/league/105793/schedule",
+            "precision": "exact_subfield",
+            "confidence": "verified_live",
+            "status": "scheduled"
+          }
+        ],
         "unavailableSources": [
           "fairfax-county-permits"
         ]
