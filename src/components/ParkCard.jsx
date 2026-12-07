@@ -2,26 +2,28 @@ import React, { useState } from 'react';
 import DayTimeline from './DayTimeline';
 import { mapsDirectionsUrl } from './DirectionsLink';
 import { isPermitChecked, overlappingEvents } from '../lib/pickup';
+import { STATE_LABEL } from '../lib/availability';
+import StatusIcon from './StatusIcon';
 import {
-  IconCheck, IconChevron, IconExternal, IconNav, IconPin, IconShield, IconStar, IconX,
+  IconChevron, IconExternal, IconNav, IconPin, IconShield, IconStar,
 } from './Icons';
 
-const FieldRow = ({ field, siblings, pickupMinutes, pickupLabel, isTop }) => {
+const FieldRow = ({ field, siblings, pickupMinutes, isTop }) => {
   const [open, setOpen] = useState(false);
-  const busy = field.overlapsPickup;
+  const busy = field.state === 'busy';
   const conflicts = busy ? overlappingEvents(field.events, pickupMinutes) : [];
   const events = field.events || [];
   const label = field.subfield || field.type;
 
   return (
-    <li className={`field-row${busy ? ' is-busy' : ' is-open'}${open ? ' is-expanded' : ''}`}>
+    <li className={`field-row is-${field.state}${open ? ' is-expanded' : ''}`}>
       <button
         type="button"
         className="field-row-main"
         onClick={() => setOpen(v => !v)}
         aria-expanded={open}
       >
-        <span className="status-icon">{busy ? <IconX size={14} strokeWidth={3} /> : <IconCheck size={14} strokeWidth={3} />}</span>
+        <StatusIcon state={field.state} />
         <span className="field-row-text">
           <span className="field-row-name">
             {label}
@@ -31,9 +33,7 @@ const FieldRow = ({ field, siblings, pickupMinutes, pickupLabel, isTop }) => {
             )}
           </span>
           <span className="field-row-status">
-            {busy
-              ? (conflicts[0] ? `Busy · ${conflicts[0].time}` : 'Busy at this time')
-              : events.length ? `Free at ${pickupLabel} · ${events.length} other event${events.length > 1 ? 's' : ''}` : `Free all day`}
+            {STATE_LABEL[field.state]}{field.state !== 'free' && field.note ? ` · ${field.note}` : ''}
           </span>
         </span>
         <DayTimeline events={events} pickupMinutes={pickupMinutes} busy={busy} mini />
@@ -42,6 +42,7 @@ const FieldRow = ({ field, siblings, pickupMinutes, pickupLabel, isTop }) => {
 
       {open && (
         <div className="field-row-detail">
+          <p className={`state-note is-${field.state}`}>{STATE_LABEL[field.state]}: {field.note}</p>
           <DayTimeline events={events} pickupMinutes={pickupMinutes} busy={busy} showLabels />
           {events.length > 0 ? (
             <ul className="event-list">
@@ -75,10 +76,14 @@ const FieldRow = ({ field, siblings, pickupMinutes, pickupLabel, isTop }) => {
   );
 };
 
-const ParkCard = ({ park, pickupMinutes, pickupLabel, recommendationId }) => {
-  const openFields = park.fields.filter(f => !f.overlapsPickup).length;
-  const total = park.fields.length;
-  const tone = openFields === 0 ? 'none' : openFields === total ? 'all' : 'some';
+const ParkCard = ({ park, pickupMinutes, recommendationId }) => {
+  const count = state => park.fields.filter(f => f.state === state).length;
+  const free = count('free');
+  const check = count('check');
+  const tone = free ? 'all' : check ? 'some' : 'none';
+  const summary = free ? `${free} free`
+    : check ? `${check} to check`
+      : count('closed') === park.fields.length ? 'Closed' : 'Taken';
 
   return (
     <article className={`park-card tone-${tone}`}>
@@ -93,7 +98,7 @@ const ParkCard = ({ park, pickupMinutes, pickupLabel, recommendationId }) => {
           </p>
         </div>
         <span className={`count-pill tone-${tone}`}>
-          {openFields}/{total} free
+          {summary}
         </span>
         <a
           className="icon-btn"
@@ -113,7 +118,6 @@ const ParkCard = ({ park, pickupMinutes, pickupLabel, recommendationId }) => {
             field={field}
             siblings={park.fields}
             pickupMinutes={pickupMinutes}
-            pickupLabel={pickupLabel}
             isTop={field.id === recommendationId}
           />
         ))}

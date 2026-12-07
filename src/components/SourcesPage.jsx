@@ -2,13 +2,15 @@ import React from 'react';
 import mockData from '../data/mockState.json';
 import { IconAlert, IconCheck, IconExternal, IconInfo, IconX } from './Icons';
 
-const EXPECTED_GAPS = new Set(['fairfax-county-permits']);
+// A Loudoun export that has run out is a gap to fill by hand, not a failed refresh.
+const isExpectedGap = source => source?.provider === 'fairfax-county-permits'
+  || (source?.provider === 'loudoun-prcs' && Boolean(source.coverageEnd));
 
 const SourcesPage = () => {
   const { sourceHealth = {}, lastUpdated } = mockData;
   const connected = Object.values(sourceHealth).filter(source => source?.ok);
-  const expected = Object.values(sourceHealth).filter(source => !source?.ok && EXPECTED_GAPS.has(source?.provider));
-  const failed = Object.values(sourceHealth).filter(source => !source?.ok && !EXPECTED_GAPS.has(source?.provider));
+  const expected = Object.values(sourceHealth).filter(source => !source?.ok && isExpectedGap(source));
+  const failed = Object.values(sourceHealth).filter(source => !source?.ok && !isExpectedGap(source));
   const fxaUnmapped = sourceHealth.fxa?.unmappedLocations || [];
   const nvslUnmapped = sourceHealth.nvsl?.unmappedLocations || [];
   const fwsaUnmapped = sourceHealth.fwsa?.unmappedLocations || [];
@@ -24,7 +26,7 @@ const SourcesPage = () => {
       <div className="how-steps">
         <div><span className="step-num">1</span><p><b>We read public schedules</b> from leagues, clubs, schools and county permits three times a day.</p></div>
         <div><span className="step-num">2</span><p><b>We match games to exact fields</b> and pad each one with 30 min of warm-up time.</p></div>
-        <div><span className="step-num">3</span><p><b>You pick a time.</b> If nothing overlaps your 2-hour game, the field shows as free.</p></div>
+        <div><span className="step-num">3</span><p><b>You pick a time.</b> We check bookings, county closures, sunset and school hours for your 2-hour game.</p></div>
       </div>
       <p className="sources-intro">
         Field Check reports known conflicts from public schedules. It does not reserve fields.
@@ -68,7 +70,7 @@ const SourcesPage = () => {
           </li>
           <li>
             <strong>Stringfellow Park</strong>
-            <span>Turf Only hides Stringfellow because it is grass. Loudoun turf now includes Freedom, Champe (stadium + turf 2), Hanson RF1/RF2, and Bolen 18/19. Middle schools stay unmapped.</span>
+            <span>Turf Only hides Stringfellow because it is grass. Loudoun turf includes Freedom, Champe (stadium + turf 2), Hanson RF1/RF2, and Bolen 20/21. The county permit export has no bookings for the Hanson or Bolen turf. Middle schools stay unmapped.</span>
           </li>
         </ul>
       </section>
@@ -118,9 +120,11 @@ const SourcesPage = () => {
       <section className="sources-section">
         <h3><span className="h-icon"><IconX size={14} /></span> What “free” and “busy” mean</h3>
         <p>
-          Known conflict means a connected public schedule overlaps the selected time.
-          Open means no connected-source conflict was found at that time. Other events that day can still appear on the card.
-          County/school permits, private practices, and walk-on use are not fully verified.
+          Free means a permit calendar covering that date shows nothing booked. Check first means nothing was found but
+          something couldn’t be confirmed, such as park permits or lights after sunset. Busy means a booking overlaps.
+          Closed comes from the Fairfax and Loudoun field status boards.
+          In winter: grass fields are shut, field lights are only for permit holders, school fields don’t allow walk-ons
+          during the school day, and the boards don’t update on weekends.
         </p>
       </section>
     </main>
@@ -142,6 +146,8 @@ function labelFor(source) {
     'fc-dulles': 'FC Dulles published programs',
     'fairfax-county-permits': 'Fairfax park permits',
     'loudoun-prcs': 'Loudoun County PRCS permits',
+    'fairfax-field-status': 'Fairfax field closure board',
+    'loudoun-field-status': 'Loudoun field closure board',
     'fcps-community-use': 'FCPS Community Use',
   };
   return names[source.provider] || source.provider;

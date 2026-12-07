@@ -205,11 +205,13 @@ async function listSchool(school, startDate, endDate) {
   const kept = [];
   const unmappedTurf = new Set();
   let guard = 0;
+  let latestDate = '';
   while (page.status === 200 && guard < 40) {
     guard += 1;
     for (const row of parseRows(page.body)) {
       if (!row.eventId || seen.has(row.eventId)) continue;
       seen.add(row.eventId);
+      if (row.date > latestDate) latestDate = row.date;
       if (!row.date || row.date < startDate || row.date > endDate) continue;
       const ids = fieldIdsFor(row.location, row.room);
       if (!ids.length) {
@@ -226,7 +228,11 @@ async function listSchool(school, startDate, endDate) {
       body: formBody(page.body, { __EVENTTARGET: 'ctl19$lvEventList$TopNextPagerButton' }),
     });
   }
-  if (!seen.size && total > 0) throw new Error(`${school.name} location filter returned no rows`);
+  if (!seen.size) throw new Error(`${school.name} calendar returned no rows`);
+  // Stopping early would silently drop later bookings.
+  if (seen.size < total && latestDate < endDate) {
+    throw new Error(`${school.name} calendar was cut off at ${latestDate} (${seen.size} of ${total} rows)`);
+  }
   return { client, kept, total, seen: seen.size, unmappedTurf: [...unmappedTurf] };
 }
 

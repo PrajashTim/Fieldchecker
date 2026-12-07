@@ -6,15 +6,15 @@ import {
   TIME_OPTIONS,
   dayChipParts,
   formatClock,
-  overlapsPickupWindow,
 } from '../lib/pickup';
+import { rateFields } from '../lib/availability';
 import { IconClock, IconGrass, IconMoon, IconSun } from './Icons';
 
 function openCount(dateStr, pickupMinutes, filterTurf) {
   const rows = (mockData.schedule[dateStr] || []).filter(field => (
     !filterTurf || String(field.type).toLowerCase() === 'turf'
   ));
-  return rows.filter(field => !overlapsPickupWindow(field.events, pickupMinutes)).length;
+  return rateFields(rows, dateStr, pickupMinutes, mockData).filter(field => !field.overlapsPickup).length;
 }
 
 const PRESETS = [
@@ -53,7 +53,7 @@ const PickupControls = ({ pickup, compact = false }) => {
             >
               <span className="day-chip-top">{parts.top}</span>
               <span className="day-chip-num">{parts.day}</span>
-              {!compact && <span className="day-chip-count">{count} open</span>}
+              {!compact && <span className="day-chip-count">{count} empty</span>}
             </button>
           );
         })}

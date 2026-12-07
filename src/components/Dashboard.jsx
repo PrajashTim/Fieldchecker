@@ -11,17 +11,20 @@ import {
   groupByPark,
   hubRank,
   isPermitChecked,
-  overlapsPickupWindow,
   pickBestField,
 } from '../lib/pickup';
+import { bestField, isStale, lastDaylightKickoff, rateFields, stateOrder } from '../lib/availability';
+import { sunsetMinutes } from '../lib/sun';
 import {
-  IconAlert, IconInfo, IconMap, IconNav, IconShield, IconStar, PitchArt,
+  IconAlert, IconInfo, IconMap, IconNav, IconShield, IconStar, IconSun, PitchArt,
 } from './Icons';
 
 const SOURCE_NAMES = {
   fxa: 'FXA', ncsl: 'NCSL', sya: 'SYA', nvsl: 'NVSL', fsl: 'FSL', fwsa: 'FWSA', nvasa: 'NVASA',
   loudounPrcs: 'Loudoun permits', fcpsCommunityUse: 'FCPS permits',
 };
+
+const FAILURE_NAMES = { ...SOURCE_NAMES, fairfaxStatus: 'Fairfax closures', loudounStatus: 'Loudoun closures' };
 
 function connectedSources(sourceHealth) {
   return Object.entries(SOURCE_NAMES)
@@ -34,31 +37,34 @@ function connectedSources(sourceHealth) {
 
 const FILTERS = [
   { key: 'all', label: 'All' },
-  { key: 'open', label: 'Free' },
-  { key: 'busy', label: 'Busy' },
+  { key: 'open', label: 'Empty' },
+  { key: 'busy', label: 'Taken' },
 ];
 
 const Dashboard = ({ pickup }) => {
   const { schedule, sourceHealth = {} } = mockData;
   const todayStr = new Date().toLocaleDateString('en-CA');
-  const { selectedDate, pickupMinutes, filterTurf } = pickup;
+  const { selectedDate, pickupMinutes, setPickupMinutes, filterTurf } = pickup;
   const [view, setView] = useState('all');
 
   const pickupLabel = formatClock(pickupMinutes);
   const endLabel = formatClock(Math.min(pickupMinutes + PICKUP_DURATION_MINUTES, 24 * 60 - 1));
   const dateLabel = formatFriendlyDate(selectedDate, todayStr);
 
-  const { fields, recommendation, parks, openCount } = useMemo(() => {
-    const rows = (schedule[selectedDate] || [])
-      .filter(field => !filterTurf || String(field.type).toLowerCase() === 'turf')
-      .map(field => ({ ...field, overlapsPickup: overlapsPickupWindow(field.events, pickupMinutes) }));
-    const open = rows.filter(f => !f.overlapsPickup);
-    const grouped = groupByPark(rows).sort((a, b) => {
-      const aOpen = a.fields.some(f => !f.overlapsPickup) ? 0 : 1;
-      const bOpen = b.fields.some(f => !f.overlapsPickup) ? 0 : 1;
-      return aOpen - bOpen || a.rank[0] - b.rank[0] || a.distance - b.distance;
-    });
-    return { fields: rows, recommendation: pickBestField(open), parks: grouped, openCount: open.length };
+  const { fields, recommendation, parks, counts } = useMemo(() => {
+    const rows = rateFields(
+      (schedule[selectedDate] || []).filter(field => !filterTurf || String(field.type).toLowerCase() === 'turf'),
+      selectedDate,
+      pickupMinutes,
+      mockData,
+    );
+    const best = park => Math.min(...park.fields.map(f => stateOrder(f.state)));
+    const grouped = groupByPark(rows).sort((a, b) => (
+      best(a) - best(b) || a.rank[0] - b.rank[0] || a.distance - b.distance
+    ));
+    const tally = { free: 0, check: 0, busy: 0, closed: 0 };
+    rows.forEach(f => { tally[f.state] += 1; });
+    return { fields: rows, recommendation: bestField(rows, pickBestField), parks: grouped, counts: tally };
   }, [schedule, selectedDate, pickupMinutes, filterTurf]);
 
   const visibleParks = parks
@@ -68,17 +74,23 @@ const Dashboard = ({ pickup }) => {
     }))
     .filter(park => park.fields.length);
 
-  const unexpectedFailures = Object.values(sourceHealth).filter(source => (
-    source && !source.ok && source.provider !== 'fairfax-county-permits'
-  ));
+  const unexpectedFailures = Object.entries(sourceHealth)
+    .filter(([key, source]) => key !== 'countyPermits' && source && !source.ok)
+    .map(([key]) => FAILURE_NAMES[key] || key);
   const sources = connectedSources(sourceHealth);
 
   const recHub = recommendation ? hubRank(recommendation.id)[0] : null;
   const why = recHub === 0
-    ? 'Our home base, and nothing is booked here.'
+    ? 'Our home base.'
     : recHub === 1
-      ? 'Chantilly HS is booked, so Sully Highlands is next up.'
-      : 'Chantilly HS and Sully Highlands are both booked. This is the closest free field.';
+      ? 'Next in line after Chantilly HS.'
+      : 'The closest option left.';
+  const confirmed = recommendation?.state === 'free';
+
+  const sunset = sunsetMinutes(selectedDate);
+  const daylight = lastDaylightKickoff(selectedDate);
+  const runsDark = pickupMinutes + PICKUP_DURATION_MINUTES > sunset + 20;
+  const winter = ['12', '01', '02', '03'].includes(selectedDate.slice(5, 7));
 
   return (
     <main className="page dashboard">
@@ -97,30 +109,55 @@ const Dashboard = ({ pickup }) => {
       </div>
 
       <div className="container">
+        {isStale(mockData.lastUpdated) && (
+          <a className="notice is-bad" href="#sources" role="alert">
+            <IconAlert size={15} />
+            <span>Schedules haven’t updated in over a day. Don’t trust “free” until this clears.</span>
+          </a>
+        )}
+
+        {runsDark && (
+          <div className="notice">
+            <IconSun size={15} />
+            <span>
+              Sunset is {formatClock(sunset)}. County field lights are for permit holders, so an empty field may be dark.
+            </span>
+            {daylight >= 8 * 60 && (
+              <button type="button" className="notice-btn" onClick={() => setPickupMinutes(daylight)}>
+                Show {formatClock(daylight)}
+              </button>
+            )}
+          </div>
+        )}
+
         {unexpectedFailures.length > 0 && (
           <a className="notice" href="#sources" role="status">
             <IconAlert size={15} />
             <span>
-              {unexpectedFailures.map(s => SOURCE_NAMES[s.provider] || s.provider.toUpperCase()).join(', ')} didn’t refresh this time — other sources are still current.
+              No current data from {unexpectedFailures.join(', ')}.
             </span>
           </a>
         )}
 
-        <section className="top-pick" aria-label="Top pick">
+        <section className={`top-pick${recommendation && !confirmed ? ' is-check' : ''}`} aria-label="Top pick">
           <PitchArt className="top-pick-art" />
           {recommendation ? (
             <>
-              <span className="eyebrow"><IconStar size={13} /> Top pick · {dateLabel.split(' (')[0]}</span>
+              <span className="eyebrow">
+                <IconStar size={13} /> {confirmed ? 'Top pick' : 'Best bet · check first'} · {dateLabel.split(' (')[0]}
+              </span>
               <h2>{recommendation.name}</h2>
               <p className="top-pick-sub">
                 {recommendation.subfield}
                 {isPermitChecked(recommendation.id) && <span className="mini-badge"><IconShield size={11} /> Permits checked</span>}
               </p>
               <div className="top-pick-time">
-                <span className="big-status">Free {pickupLabel} – {endLabel}</span>
+                <span className="big-status">
+                  {confirmed ? 'Free' : 'Nothing booked'} {pickupLabel} – {endLabel}
+                </span>
                 <DayTimeline events={recommendation.events} pickupMinutes={pickupMinutes} busy={false} showLabels />
               </div>
-              <p className="top-pick-why">{why}</p>
+              <p className="top-pick-why">{confirmed ? why : recommendation.note}</p>
               <div className="top-pick-actions">
                 <a className="btn btn-primary" href={mapsDirectionsUrl(recommendation, fields)} target="_blank" rel="noopener noreferrer">
                   <IconNav size={16} /> Directions
@@ -130,9 +167,9 @@ const Dashboard = ({ pickup }) => {
             </>
           ) : (
             <>
-              <span className="eyebrow is-busy">No free fields</span>
-              <h2>Everything’s booked at {pickupLabel}</h2>
-              <p className="top-pick-why">Try a different time or include grass fields.</p>
+              <span className="eyebrow is-busy">Nothing available</span>
+              <h2>No field to suggest at {pickupLabel}</h2>
+              <p className="top-pick-why">Every field is booked or closed. Try another time or day.</p>
             </>
           )}
         </section>
@@ -140,7 +177,9 @@ const Dashboard = ({ pickup }) => {
         <div className="list-head">
           <div>
             <h2>All fields</h2>
-            <p><strong className="txt-open">{openCount} free</strong> · <strong className="txt-busy">{fields.length - openCount} busy</strong> at {pickupLabel}</p>
+            <p>
+              <strong className="txt-open">{counts.free} free</strong> · <strong className="txt-check">{counts.check} to check</strong> · <strong className="txt-busy">{counts.busy} busy</strong> · {counts.closed} closed
+            </p>
           </div>
           <div className="seg seg-sm" role="group" aria-label="Show">
             {FILTERS.map(f => (
@@ -169,7 +208,6 @@ const Dashboard = ({ pickup }) => {
               key={park.name}
               park={park}
               pickupMinutes={pickupMinutes}
-              pickupLabel={pickupLabel}
               recommendationId={recommendation?.id}
             />
           ))}
@@ -182,8 +220,9 @@ const Dashboard = ({ pickup }) => {
         <footer className="site-footer">
           <IconInfo size={15} />
           <p>
-            “Free” means no public schedule we track shows a game or practice then — it’s not a reservation.
-            Fairfax park permits, private practices and walk-ons can’t be seen. <a href="#sources">Details</a>
+            “Free” means we checked a permit calendar and found nothing. “Check first” means nothing was found
+            but we couldn’t confirm it. Neither is a reservation, and a permit holder can ask you to leave.
+            {winter && ' Boards don’t update on weekends, so look for snow or ice before you play.'} <a href="#sources">Details</a>
           </p>
         </footer>
       </div>

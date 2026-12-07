@@ -61,6 +61,12 @@ export const IconAlert = (p) => (
 export const IconInfo = (p) => (
   <Svg {...p}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.5v.01" /></Svg>
 );
+export const IconHelp = (p) => (
+  <Svg {...p}><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 18v.01" /></Svg>
+);
+export const IconBan = (p) => (
+  <Svg {...p}><circle cx="12" cy="12" r="8" /><path d="m6.5 6.5 11 11" /></Svg>
+);
 export const IconChevron = (p) => (
   <Svg {...p}><path d="m6 9 6 6 6-6" /></Svg>
 );

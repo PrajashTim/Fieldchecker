@@ -5,9 +5,9 @@ import mockData from '../data/mockState.json';
 import {
   formatClock,
   formatFriendlyDate,
-  overlapsPickupWindow,
   pickBestField,
 } from '../lib/pickup';
+import { bestField, rateFields } from '../lib/availability';
 
 const MapPage = ({ pickup }) => {
   const { schedule } = mockData;
@@ -21,14 +21,8 @@ const MapPage = ({ pickup }) => {
     const rows = (schedule[selectedDate] || []).filter(field => (
       !filterTurf || String(field.type).toLowerCase() === 'turf'
     ));
-    const open = [];
-    const mapped = rows.map(field => {
-      const overlapsPickup = overlapsPickupWindow(field.events, pickupMinutes);
-      const next = { ...field, overlapsPickup };
-      if (!overlapsPickup) open.push(next);
-      return next;
-    });
-    return { mapped, recommendation: pickBestField(open) };
+    const mapped = rateFields(rows, selectedDate, pickupMinutes, mockData);
+    return { mapped, recommendation: bestField(mapped, pickBestField) };
   }, [schedule, selectedDate, pickupMinutes, filterTurf]);
 
   return (
@@ -37,7 +31,9 @@ const MapPage = ({ pickup }) => {
         <PickupControls pickup={pickup} compact />
         <div className="map-legend" aria-hidden="true">
           <span><i className="dot-open" /> Free</span>
+          <span><i className="dot-check" /> Check first</span>
           <span><i className="dot-busy" /> Busy</span>
+          <span><i className="dot-closed" /> Closed</span>
           <span><i className="dot-top" /> Top pick</span>
         </div>
       </div>

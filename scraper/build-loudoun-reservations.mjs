@@ -4,14 +4,12 @@ import path from 'node:path';
 const csvPath = process.argv[2] || 'E:/Chrome Downloads/loudoun-prcs-field-schedule-2026.csv';
 const outPath = path.resolve('scraper/data/loudounReservations.json');
 
+// Hanson FLD18/19 and Bolen Crick18/19 are cricket pitches, not the turf
+// rectangles, so they are deliberately not mapped.
 const PITCHES = [
   { id: 'freedom-hs-turf', code: 'XFRHS', field: 'TURF1', name: 'Freedom High School', pitch: 'Stadium Turf', surface: 'Turf', location: 'South Riding, VA' },
   { id: 'champe-hs-turf', code: 'XJCHS', field: 'TURF1', name: 'John Champe High School', pitch: 'Stadium Turf', surface: 'Turf', location: 'Aldie, VA' },
   { id: 'champe-hs-turf-2', code: 'XJCHS', field: 'TURF2', name: 'John Champe High School', pitch: 'Turf 2', surface: 'Turf', location: 'Aldie, VA' },
-  { id: 'hanson-1', code: 'HANSON', field: 'FLD18', name: 'Hal and Berni Hanson Regional Park', pitch: 'RF1 Turf', surface: 'Turf', location: 'Brambleton, VA' },
-  { id: 'hanson-2', code: 'HANSON', field: 'FLD19', name: 'Hal and Berni Hanson Regional Park', pitch: 'RF2 Turf', surface: 'Turf', location: 'Brambleton, VA' },
-  { id: 'bolen-18', code: 'BOLEN', field: 'Crick18', name: 'Philip A. Bolen Park', pitch: 'Turf 18', surface: 'Turf', location: 'Leesburg, VA' },
-  { id: 'bolen-19', code: 'BOLEN', field: 'Crick19', name: 'Philip A. Bolen Park', pitch: 'Turf 19', surface: 'Turf', location: 'Leesburg, VA' },
 ];
 
 function parseLine(line) {

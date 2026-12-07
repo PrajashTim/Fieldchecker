@@ -4,9 +4,11 @@ import '../vendor/leaflet.css';
 
 import { mapsDirectionsUrl } from './DirectionsLink';
 import DayTimeline from './DayTimeline';
-import { IconCheck, IconChevron, IconNav, IconPin, IconStar, IconTarget, IconX } from './Icons';
+import { IconChevron, IconNav, IconPin, IconStar, IconTarget } from './Icons';
 import { coordsForField, CHANTILLY, PARK_COORDS } from '../data/fieldCoords';
 import { hubRank, overlappingEvents } from '../lib/pickup';
+import { STATE_LABEL, stateOrder } from '../lib/availability';
+import StatusIcon from './StatusIcon';
 
 function escapeHtml(value = '') {
   return String(value)
@@ -31,10 +33,10 @@ function visibleCenter(map, latlng, zoom, coveredPx) {
   return map.unproject(point, zoom);
 }
 
-function pinIcon(field, open, isRec, isSelected) {
+function pinIcon(field, isRec, isSelected) {
   const classes = [
     'glow-pin',
-    open ? 'is-open' : 'is-busy',
+    `is-${field.state}`,
     isRec ? 'is-top' : '',
     isSelected ? 'is-selected' : '',
   ].filter(Boolean).join(' ');
@@ -220,10 +222,9 @@ const FieldMap = ({
 
     fields.forEach(field => {
       const { lat, lng } = coordsForField(field, fields);
-      const open = !field.overlapsPickup;
       const isRec = recommendation?.id === field.id;
       const marker = L.marker([lat, lng], {
-        icon: pinIcon(field, open, isRec, field.id === selectedRef.current),
+        icon: pinIcon(field, isRec, field.id === selectedRef.current),
         keyboard: true,
         riseOnHover: true,
         zIndexOffset: isRec ? 700 : 400,
@@ -297,9 +298,9 @@ const FieldMap = ({
     .sort((a, b) => {
       const [ah, at] = hubRank(a.id);
       const [bh, bt] = hubRank(b.id);
-      return Number(a.overlapsPickup) - Number(b.overlapsPickup) || ah - bh || at - bt;
+      return stateOrder(a.state) - stateOrder(b.state) || ah - bh || at - bt;
     });
-  const freeCount = fields.filter(field => !field.overlapsPickup).length;
+  const emptyCount = fields.filter(field => !field.overlapsPickup).length;
   const conflicts = selected ? overlappingEvents(selected.events, pickupMinutes) : [];
 
   return (
@@ -314,7 +315,7 @@ const FieldMap = ({
       </div>
       {selected && (
         <aside
-          className={`simple-map-sheet${selected.overlapsPickup ? ' is-busy' : ' is-open'}${isPhone ? ` snap-${dragH != null ? 'drag' : snap}` : ''}${dragH != null ? ' is-dragging' : ''}`}
+          className={`simple-map-sheet is-${selected.state}${isPhone ? ` snap-${dragH != null ? 'drag' : snap}` : ''}${dragH != null ? ' is-dragging' : ''}`}
           style={isPhone ? { height: dragH ?? snapHeights[snap] } : undefined}
         >
           <div
@@ -340,12 +341,13 @@ const FieldMap = ({
                 <h2>{selected.name}</h2>
                 {selected.subfield && <p className="sheet-sub">{selected.subfield}</p>}
               </div>
-              <span className={`status-pill ${selected.overlapsPickup ? 'is-busy' : 'is-open'}`}>
-                {selected.overlapsPickup ? 'Busy' : 'Free'} · {pickupLabel}
+              <span className={`status-pill is-${selected.state}`}>
+                {STATE_LABEL[selected.state]} · {pickupLabel}
               </span>
             </div>
           </div>
           <div className="sheet-body" ref={sheetRef}>
+          {selected.state !== 'free' && <p className={`state-note is-${selected.state}`}>{selected.note}</p>}
           <DayTimeline events={selected.events} pickupMinutes={pickupMinutes} busy={selected.overlapsPickup} showLabels />
           {selected.overlapsPickup && conflicts.length > 0 && (
             <ul className="sheet-conflicts">
@@ -387,22 +389,20 @@ const FieldMap = ({
 
           <div className="sheet-list">
             <p className="sheet-list-head">
-              All fields <span><b className="txt-open">{freeCount} free</b> · <b className="txt-busy">{fields.length - freeCount} busy</b></span>
+              All fields <span><b className="txt-check">{emptyCount} empty</b> · <b className="txt-busy">{fields.length - emptyCount} taken</b></span>
             </p>
             <ul>
               {others.map(field => (
                 <li key={field.id}>
                   <button
                     type="button"
-                    className={`sheet-row${field.overlapsPickup ? ' is-busy' : ' is-open'}`}
+                    className={`sheet-row is-${field.state}`}
                     onClick={() => focusField(field)}
                   >
-                    <span className="status-icon">
-                      {field.overlapsPickup ? <IconX size={12} strokeWidth={3} /> : <IconCheck size={12} strokeWidth={3} />}
-                    </span>
+                    <StatusIcon state={field.state} size={12} />
                     <span className="sheet-row-text">
                       <span className="sheet-row-name">{field.name}</span>
-                      <span className="sheet-row-sub">{field.subfield}{field.id === recommendation?.id ? ' · Top pick' : ''}</span>
+                      <span className="sheet-row-sub">{field.subfield} · {STATE_LABEL[field.state]}</span>
                     </span>
                     <DayTimeline events={field.events} pickupMinutes={pickupMinutes} busy={field.overlapsPickup} mini />
                     <IconChevron size={14} className="sheet-row-go" />

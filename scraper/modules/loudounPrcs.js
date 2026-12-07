@@ -19,11 +19,16 @@ export const LOUDOUN_FIELD_IDS = new Set([
   'champe-hs-turf-2',
   'hanson-1',
   'hanson-2',
-  'bolen-18',
-  'bolen-19',
+  'bolen-20',
+  'bolen-21',
 ]);
 
-export function fetchLoudounEvents() {
+export function fetchLoudounEvents(startDate) {
+  const covered = Object.keys(payload.days || {}).sort();
+  const coverageStart = covered[0] || null;
+  const coverageEnd = covered.at(-1) || null;
+  // A county export that has run out must never read as "no bookings".
+  const expired = !coverageEnd || (startDate && coverageEnd < startDate);
   const events = {};
   let eventCount = 0;
   for (const [dateStr, rows] of Object.entries(payload.days || {})) {
@@ -43,9 +48,13 @@ export function fetchLoudounEvents() {
   return {
     events,
     health: {
-      ok: true,
+      ok: !expired,
       provider: 'loudoun-prcs',
-      message: `County reservation export applied (${eventCount} turf/soccer-used sessions, ${Object.keys(payload.days || {}).length} dates). Middle schools and diamond fields omitted.`,
+      message: expired
+        ? `County reservation export ran out on ${coverageEnd}. Loudoun fields are unverified until a newer export is imported.`
+        : `County reservation export applied through ${coverageEnd} (${eventCount} turf/soccer-used sessions). Middle schools and diamond fields omitted.`,
+      coverageStart,
+      coverageEnd,
       eventCount,
       lastUpdated: payload.lastUpdated,
     },

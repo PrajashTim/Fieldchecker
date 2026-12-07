@@ -14,6 +14,7 @@ import { fetchFslEvents } from './modules/fsl.js';
 import { fetchNvasaEvents } from './modules/nvasa.js';
 import { fetchLoudounEvents, LOUDOUN_FIELD_IDS } from './modules/loudounPrcs.js';
 import { fetchFcpsCommunityUseEvents, FCPS_FIELD_IDS } from './modules/fcpsCommunityUse.js';
+import { fetchFieldStatus } from './modules/fieldStatus.js';
 import { parentIdsForField } from './modules/venueMap.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -138,9 +139,11 @@ async function runScraper() {
   // Fetch all data sources in parallel
   const skipBrowser = process.env.SKIP_BROWSER === '1';
   const previousPath = path.join(__dirname, '../src/data/mockState.json');
-  const previous = skipBrowser && fs.existsSync(previousPath)
+  const lastSnapshot = fs.existsSync(previousPath)
     ? JSON.parse(fs.readFileSync(previousPath, 'utf8'))
     : null;
+  const previous = skipBrowser ? lastSnapshot : null;
+  const fieldStatus = await fetchFieldStatus(fieldsConfig, lastSnapshot?.closures);
 
   const emptyHealth = (provider, message) => ({ events: {}, health: { ok: false, provider, message, eventCount: 0 } });
 
@@ -179,7 +182,7 @@ async function runScraper() {
     fetchSyaEvents(todayStr, endStr),
     fetchFslEvents(todayStr, endStr),
     fetchNvasaEvents(todayStr, endStr),
-    Promise.resolve(fetchLoudounEvents()),
+    Promise.resolve(fetchLoudounEvents(todayStr)),
     fetchFcpsCommunityUseEvents(todayStr, endStr),
   ]);
 
@@ -199,6 +202,7 @@ async function runScraper() {
     nvasa: nvasaResult.health,
     loudounPrcs: loudounResult.health,
     fcpsCommunityUse: fcpsResult.health,
+    ...fieldStatus.health,
     countyPermits: {
       ok: false,
       provider: 'fairfax-county-permits',
@@ -260,7 +264,10 @@ async function runScraper() {
       if (field.id.startsWith('braddock')) relevantHealth.push(sourceHealth.nvsl);
 
       const unavailableSources = relevantHealth.filter(item => !item?.ok);
-      const status = events.length > 0
+      const closure = fieldStatus.closures[field.id];
+      const status = closure
+        ? 'closed'
+        : events.length > 0
         ? 'occupied'
         : unavailableSources.length === 0 ? 'open' : 'unknown';
       const statusReason = events.length > 0
@@ -288,6 +295,7 @@ async function runScraper() {
     coverageStart: todayStr,
     coverageEnd: endStr,
     sourceHealth,
+    closures: fieldStatus.closures,
     schedule,
   };
 

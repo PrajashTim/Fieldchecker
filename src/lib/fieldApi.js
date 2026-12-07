@@ -7,6 +7,7 @@ import {
   parseStartMinutes,
   pickBestField,
 } from './pickup.js';
+import { availability, bestField, isPlayable } from './availability.js';
 
 const PERMIT =
   'FCPS community-use permits are checked for Chantilly, Centreville, Oakton, and Westfield high school turf. Fairfax park permits, other private calendars, and walk-on use are still not verified.';
@@ -59,8 +60,9 @@ function slimEvent(event) {
   };
 }
 
-function slimField(field, pickupMinutes) {
+function slimField(field, date, pickupMinutes) {
   const overlapsPickup = overlapsPickupWindow(field.events, pickupMinutes);
+  const { state, note } = availability(field, date, pickupMinutes, snapshot);
   return {
     id: field.id,
     name: field.name,
@@ -69,6 +71,8 @@ function slimField(field, pickupMinutes) {
     location: field.location,
     overlapsPickup,
     status: overlapsPickup ? 'conflict' : 'no_conflict',
+    availability: state,
+    availabilityNote: note,
     events: (field.events || []).map(slimEvent),
     overlappingEvents: overlappingEvents(field.events, pickupMinutes).map(slimEvent),
   };
@@ -87,7 +91,7 @@ export function apiIndex() {
     coverageStart: snapshot.coverageStart,
     coverageEnd: snapshot.coverageEnd,
     occupancy:
-      'Per-field status is no_conflict or conflict. no_conflict means no overlap was found in connected public schedules; it is not a reservation or proof the field is free.',
+      'Use "availability" (free, check, busy, closed); "check" means nothing booked but not verified. The older "status" is no_conflict or conflict. no_conflict means no overlap was found in connected public schedules; it is not a reservation or proof the field is free.',
     endpoints: {
       status: '/api',
       sourceHealth: '/api/status',
@@ -153,9 +157,11 @@ export function apiSchedule(query = {}) {
   } else if (turfOnly) {
     rows = dayRows.filter(field => String(field.type).toLowerCase() === 'turf');
   }
-  const mapped = rows.map(field => slimField(field, pickupMinutes));
-  const clear = mapped.filter(field => !field.overlapsPickup);
-  const recommendation = pickBestField(clear);
+  const mapped = rows.map(field => slimField(field, date, pickupMinutes));
+  const recommendation = bestField(
+    mapped.filter(field => isPlayable(field.availability)).map(field => ({ ...field, state: field.availability })),
+    pickBestField,
+  );
   return {
     lastUpdated: snapshot.lastUpdated,
     date,

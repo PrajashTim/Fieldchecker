@@ -116,10 +116,10 @@ const EXACT_ALIASES = {
   'john champe hs stadium': 'champe-hs-turf',
   'john champe high school turf 2': 'champe-hs-turf-2',
   'john champe high school turf2': 'champe-hs-turf-2',
-  'philip a bolen park 18': 'bolen-18',
-  'bolen park 18': 'bolen-18',
-  'philip a bolen park 19': 'bolen-19',
-  'bolen park 19': 'bolen-19',
+  'philip a bolen park 20': 'bolen-20',
+  'bolen park 20': 'bolen-20',
+  'philip a bolen park 21': 'bolen-21',
+  'bolen park 21': 'bolen-21',
 };
 
 const PARK_ONLY = new Set([

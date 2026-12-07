@@ -21,6 +21,9 @@ jobs:
 
     env:
       PUPPETEER_SKIP_DOWNLOAD: true
+      # All schedules are Eastern time. Without this the evening run (after
+      # midnight UTC) starts the window at "tomorrow" and drops today.
+      TZ: America/New_York
 
     steps:
       - name: Checkout repository
@@ -65,3 +68,9 @@ jobs:
           git diff --staged --quiet || git commit -m "chore: auto-update field schedules [skip ci]"
           git pull --rebase origin main
           git push origin HEAD:main
+
+      # After publishing, so a problem never blocks fresh data; it just turns the run red.
+      - name: Check data health
+        run: |
+          npm test
+          npm run check-data

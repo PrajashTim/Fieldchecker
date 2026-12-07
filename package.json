@@ -8,6 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "scrape": "node scraper/engine.js",
+    "test": "node --test test/winter.test.js",
+    "check-data": "node scripts/check-data.mjs",
     "merge-loudoun": "node scraper/mergeSnapshot.js",
     "merge-fcps": "node scraper/mergeFcpsSnapshot.js",
     "preview": "vite preview"

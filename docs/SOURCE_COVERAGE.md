@@ -1,6 +1,6 @@
 # Pitch Scout source coverage register
 
-Last audited: 2026-09-17
+Last audited: 2026-12-07
 
 This register answers two different questions:
 
@@ -17,8 +17,10 @@ This register answers two different questions:
 | NCSL / Demosphere | Youth travel games with exact subfields | Public club schedule pages (FC Dulles and other seed clubs) plus exact-field calendars; park-level names are not mapped | HTML ingest of Demosphere club/field pages; Excel export is JS-gated so it is not used |
 | Chantilly HS athletics | Football, soccer, lacrosse, field hockey, rugby and track events at the home turf venue | Public interscholastic schedule | Automatic 2026–2027 school-year parsing |
 | Westfield HS athletics | Same turf sports | Public interscholastic schedule; **Stadium Turf** and **Aux Turf** are separate catalog fields. Home events without an Aux label map to the stadium | Automatic school-year parsing |
-| Loudoun County PRCS | Private/community permits on Loudoun turf | County-provided 2026 reservation export. High-school and regional-park turf only (Freedom TURF1, Champe TURF1/TURF2, Hanson FLD18/FLD19, Bolen Crick18/Crick19). Middle schools, diamonds, grass rectangles, and track/football pads omitted | Static overlay rebuilt into the snapshot; not a live occupancy feed |
+| Loudoun County PRCS | Private/community permits on Loudoun turf | County-provided 2026 reservation export. High-school and regional-park turf only (Freedom TURF1, Champe TURF1/TURF2, The export has no bookings for the Hanson or Bolen turf; its Hanson 18/19 and Bolen 18/19 rows are cricket pitches and are not imported). It ends 2026-11-15, so later dates are unverified until a newer export is imported. Middle schools, diamonds, grass rectangles, and track/football pads omitted | Static overlay rebuilt into the snapshot; not a live occupancy feed |
 | FCPS Community Use | School and community permits on four Fairfax high schools | Guest calendar at communityuse.com for Chantilly, Centreville, Oakton, and Westfield only. Stadium and rectangular turf rooms map onto catalog cards. Classrooms, gyms, and ballfields are ignored. Park fields are not on this calendar | Polite guest scrape of the public event list and event popup during each snapshot rebuild |
+| Fairfax Park Authority field status | Closures on county park fields | Updated weekdays by 3 p.m.; not weekends or county holidays | `scraper/modules/fieldStatus.js`; an unreadable page keeps the last closures |
+| Loudoun Rainout Line | Closures on Loudoun fields | One row per field | Same module |
 | Centreville HS athletics | Same turf sports | Public interscholastic schedule; venue-to-subfield can be ambiguous | Automatic school-year parsing |
 | FC Dulles | Published Fall 2026 REC Academy Friday sessions | Poplar Tree Park #2, 6–7 PM, Sept. 11–Oct. 30 excluding the published holiday weekend | Automatic page validation and recurring-event generation |
 | NVSL | Adult 11v11 Fall 2026 | Public division pages; exact subfields only (e.g. Braddock Park #7). Park-level “Braddock Park” is not assigned to 7/7A/7B | HTML ingest of nvslsoccer.com Fall 2026 division pages |
@@ -55,12 +57,14 @@ FXA's current schedule includes fields the app does not yet model, including Gro
 - Critical connected-source failures stop publication and preserve the last known-good snapshot.
 - The workflow retries transient failures three times, serializes runs to prevent bot races, and rebases before push.
 - Provider-specific missing coverage remains `unknown`; it is never translated into `open`.
+- Screens and `/api` take status only from `src/lib/availability.js`: `free` needs a permit calendar covering the date; otherwise an empty schedule is `check`.
+- After publishing, the workflow runs `npm test` and `npm run check-data`; a failure turns the run red without blocking the data.
 
 ## Next connector order
 
 1. Fairfax Soccer League GoSports schedule when a static or authorized exact-field export exists.
 2. Current NVASA Fall schedule when the public selector exposes it.
-3. Fairfax Park Authority same-day closure status as an authoritative `closed` signal.
+3. A fresh Loudoun reservation export (current one ends 2026-11-15).
 5. Authorized exports from Virginia Valor, CYA, and SYA — never scrape member systems.
 6. County/FCPS permit records through existing AFAR/CommunityUse exports (FOIA or partnership).
 7. Cricket connector only where the fixture identifies an exact configured field, not merely the same park.
