@@ -1,14 +1,14 @@
 {
-  "lastUpdated": "2026-12-08T07:33:04.466Z",
+  "lastUpdated": "2026-12-08T23:20:32.988Z",
   "coverageStart": "2026-12-08",
   "coverageEnd": "2027-01-07",
   "sourceHealth": {
     "fxa": {
       "ok": true,
       "provider": "fxa",
-      "message": "6/6 LeagueLab field-sport schedules checked; 9 mapped games; 3 unmapped venues",
-      "eventCount": 9,
-      "leagueCount": 6,
+      "message": "7/7 LeagueLab field-sport schedules checked; 11 mapped games; 3 unmapped venues",
+      "eventCount": 11,
+      "leagueCount": 7,
       "unmappedLocations": [
         "Hutchison Park Field 4",
         "Hutchison Park Field 4A",
@@ -104,7 +104,7 @@
     "fcpsCommunityUse": {
       "ok": true,
       "provider": "fcps-community-use",
-      "message": "Guest calendar checked for Chantilly, Centreville, Oakton, and Westfield (5301 upcoming rows, 475 mapped turf sessions 2026-12-08 to 2027-01-07). Park fields are not on this calendar.",
+      "message": "Guest calendar checked for Chantilly, Centreville, Oakton, and Westfield (5304 upcoming rows, 475 mapped turf sessions 2026-12-08 to 2027-01-07). Park fields are not on this calendar.",
       "eventCount": 475,
       "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
       "unmappedRooms": []
@@ -4326,16 +4326,6 @@
             "precision": "exact_subfield",
             "confidence": "verified_live",
             "status": "scheduled"
-          },
-          {
-            "time": "6:00 PM",
-            "title": "Soccer — En Fuego FC vs FC Bojangle",
-            "location": "Sully Highlands Park Field 2",
-            "source": "FXA Sports",
-            "sourceUrl": "https://fxasports.leaguelab.com/league/105796/schedule",
-            "precision": "exact_subfield",
-            "confidence": "verified_live",
-            "status": "scheduled"
           }
         ],
         "unavailableSources": [
@@ -4540,9 +4530,30 @@
         "subfield": "Field 1",
         "type": "Turf",
         "location": "Oakton, VA",
-        "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits unavailable. A missing event is not evidence the field is free.",
-        "events": [],
+        "status": "occupied",
+        "statusReason": "Known conflict from a connected public schedule",
+        "events": [
+          {
+            "time": "6:00 PM",
+            "title": "Soccer — Free Agent Team 1 (FA 1) vs FCVA UNITED",
+            "location": "OakMont Park (Oak Marr) Field 1",
+            "source": "FXA Sports",
+            "sourceUrl": "https://fxasports.leaguelab.com/league/105795/schedule",
+            "precision": "exact_subfield",
+            "confidence": "verified_live",
+            "status": "scheduled"
+          },
+          {
+            "time": "7:30 PM",
+            "title": "Soccer — En Fuego FC vs FC Bojangle",
+            "location": "OakMont Park (Oak Marr) Field 1",
+            "source": "FXA Sports",
+            "sourceUrl": "https://fxasports.leaguelab.com/league/105796/schedule",
+            "precision": "exact_subfield",
+            "confidence": "verified_live",
+            "status": "scheduled"
+          }
+        ],
         "unavailableSources": [
           "fairfax-county-permits"
         ]
@@ -4592,9 +4603,20 @@
         "subfield": "Field 2",
         "type": "Turf",
         "location": "Oakton, VA",
-        "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits unavailable. A missing event is not evidence the field is free.",
-        "events": [],
+        "status": "occupied",
+        "statusReason": "Known conflict from a connected public schedule",
+        "events": [
+          {
+            "time": "6:00 PM",
+            "title": "Soccer — Unathletico Madrid vs Twizters",
+            "location": "OakMont Park (Oak Marr) Field 2",
+            "source": "FXA Sports",
+            "sourceUrl": "https://fxasports.leaguelab.com/league/105795/schedule",
+            "precision": "exact_subfield",
+            "confidence": "verified_live",
+            "status": "scheduled"
+          }
+        ],
         "unavailableSources": [
           "fairfax-county-permits"
         ]
