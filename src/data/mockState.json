@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T17:34:02.381Z",
+  "lastUpdated": "2026-12-18T20:58:31.990Z",
   "coverageStart": "2026-12-18",
   "coverageEnd": "2027-01-17",
   "sourceHealth": {
@@ -40,9 +40,9 @@
       "eventCount": 0
     },
     "fcDulles": {
-      "ok": false,
+      "ok": true,
       "provider": "fc-dulles",
-      "message": "fetch failed",
+      "message": "Published Fall program checked; 0 Poplar Tree #2 sessions in range",
       "eventCount": 0,
       "sourceUrl": "https://www.fcdulles.org/grassroots-rec-u5-u10/"
     },
@@ -72,9 +72,11 @@
     "sya": {
       "provider": "sya",
       "sourceUrl": "https://syasports.org/sports/soccer/recreational-soccer/",
-      "ok": false,
-      "message": "read ECONNRESET",
-      "eventCount": 0
+      "ok": true,
+      "message": "Public Otto Sport rec widget checked (5 surfaces); 0 games mapped to catalog fields",
+      "eventCount": 0,
+      "unmappedLocations": [],
+      "seasonId": "6af1f9365fdeeab73b8745b8"
     },
     "fsl": {
       "provider": "fsl",
@@ -101,7 +103,7 @@
     "fcpsCommunityUse": {
       "ok": true,
       "provider": "fcps-community-use",
-      "message": "Guest calendar checked for Chantilly, Centreville, Oakton, and Westfield (4940 upcoming rows, 473 mapped turf sessions 2026-12-18 to 2027-01-17). Park fields are not on this calendar.",
+      "message": "Guest calendar checked for Chantilly, Centreville, Oakton, and Westfield (4962 upcoming rows, 473 mapped turf sessions 2026-12-18 to 2027-01-17). Park fields are not on this calendar.",
       "eventCount": 473,
       "sourceUrl": "https://www.communityuse.com/default.asp?acctnum=738652987",
       "unmappedRooms": []
@@ -179,11 +181,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -926,11 +927,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -1664,11 +1664,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -2423,11 +2422,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -3206,11 +3204,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -4007,11 +4004,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -4808,11 +4804,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -5582,11 +5577,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -6329,11 +6323,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -7067,11 +7060,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -7805,11 +7797,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -8588,11 +8579,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -9380,11 +9370,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -10181,11 +10170,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -10955,11 +10943,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -11702,11 +11689,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -12440,11 +12426,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -13178,11 +13163,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -13970,11 +13954,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -14780,11 +14763,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -15590,11 +15572,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -16364,11 +16345,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -17111,11 +17091,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -17849,11 +17828,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -18587,11 +18565,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -19379,11 +19356,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -20189,11 +20165,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -20999,11 +20974,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -21773,11 +21747,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
@@ -22520,11 +22493,10 @@
         "type": "Turf",
         "location": "Chantilly, VA",
         "status": "unknown",
-        "statusReason": "Not verified — fairfax-county-permits, fc-dulles, ncsl unavailable. A missing event is not evidence the field is free.",
+        "statusReason": "Not verified — fairfax-county-permits, ncsl unavailable. A missing event is not evidence the field is free.",
         "events": [],
         "unavailableSources": [
           "fairfax-county-permits",
-          "fc-dulles",
           "ncsl"
         ]
       },
